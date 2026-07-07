@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسم الأدوات — Venous_Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="veinCanvas"></canvas>
+<div class="noise-overlay"></div>
+<div class="bg-orbs">
+  <span class="bg-orb orb1"></span>
+  <span class="bg-orb orb2"></span>
+  <span class="bg-orb orb3"></span>
+  <span class="bg-orb orb4"></span>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar-wrap">
+  <nav class="navbar">
+    <div class="brand">
+      <img src="logo.gif" alt="Venous_Store" class="brand-logo"
+           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27><rect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%230ea5e9%27/><text x=%2750%25%27 y=%2757%25%27 font-size=%2718%27 fill=%27white%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27bold%27>V</text></svg>'">
+      Venous<span class="accent">_Store</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="games.html">الألعاب</a></li>
+      <li><a href="tools.html" style="color:var(--vein-glow)">الأدوات</a></li>
+      <li><a href="programming.html">البرمجة</a></li>
+      <li><a href="index.html#discord">الدعم</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="searchBtn" aria-label="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" id="loginBtn" aria-label="تسجيل الدخول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+    </div>
+    <button class="nav-toggle" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
+  </nav>
+</div>
+
+<div class="mobile-menu">
+  <a href="index.html">الرئيسية</a>
+  <a href="games.html">الألعاب</a>
+  <a href="tool.html">الأدوات</a>
+  <a href="programming.html">البرمجة</a>
+  <a href="index.html#discord">الدعم</a>
+</div>
+
+<main>
+  <section class="page-hero">
+    <span class="tag">Section 02 — Tools</span>
+    <h1>قسم <span class="accent">الأدوات</span></h1>
+    <p>برامج مرخصة، أدوات حماية، وحلول أتمتة تساعدك تنجز أعمالك بكفاءة أعلى — فلتر واختر اللي يناسب ميزانيتك.</p>
+  </section>
+
+  <div class="catalog-wrap">
+    <div class="catalog-layout">
+      <div class="catalog-main">
+        <div class="results-count" id="resultsCount">عدد النتائج: <span>0</span></div>
+        <div class="grid catalog-grid" data-filter-grid>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="software" data-price="55">
+        <span class="card-category-tag">برامج</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <span class="badge">الأكثر طلباً</span>
+        <div class="card-icon">🎨</div>
+        <h3>اشتراك أدوبي فوتوشوب سنوي</h3>
+        <p>تفعيل رسمي لمدة سنة كاملة مع تحديثات مستمرة ودعم فني.</p>
+        <div class="price"><span>السعر</span><span class="amount">55$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="security" data-price="12">
+        <span class="card-category-tag">حماية وخصوصية</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🔐</div>
+        <h3>اشتراك VPN بريميوم</h3>
+        <p>تصفح آمن وسريع مع سيرفرات متعددة حول العالم بدون قيود.</p>
+        <div class="price"><span>السعر</span><span class="amount">12$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="automation" data-price="40">
+        <span class="card-category-tag">أتمتة</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">⚙️</div>
+        <h3>سكربت أتمتة نشر يومي</h3>
+        <p>أتمتة نشر المحتوى بشكل مجدول على منصاتك المفضلة تلقائياً.</p>
+        <div class="price"><span>السعر</span><span class="amount">40$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="design" data-price="18">
+        <span class="card-category-tag">تصميم</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🖌️</div>
+        <h3>حزمة قوالب تصميم Canva</h3>
+        <p>أكثر من 100 قالب احترافي جاهز للتعديل لمنصات التواصل.</p>
+        <div class="price"><span>السعر</span><span class="amount">18$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="software" data-price="30">
+        <span class="card-category-tag">برامج</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">📄</div>
+        <h3>اشتراك مايكروسوفت أوفيس</h3>
+        <p>تفعيل كامل لحزمة أوفيس بجميع برامجها الأساسية.</p>
+        <div class="price"><span>السعر</span><span class="amount">30$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="security" data-price="22">
+        <span class="card-category-tag">حماية وخصوصية</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🗝️</div>
+        <h3>أداة تشفير ملفات متقدمة</h3>
+        <p>حماية ملفاتك الحساسة بتشفير قوي ومفاتيح خاصة بك فقط.</p>
+        <div class="price"><span>السعر</span><span class="amount">22$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="automation" data-price="65">
+        <span class="card-category-tag">أتمتة</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🤖</div>
+        <h3>بوت أتمتة تيليجرام مخصص</h3>
+        <p>بوت يتولى الردود والمهام المتكررة داخل قناتك أو مجموعتك.</p>
+        <div class="price"><span>السعر</span><span class="amount">65$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="design" data-price="9">
+        <span class="card-category-tag">تصميم</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🧩</div>
+        <h3>حزمة أيقونات وتصاميم UI</h3>
+        <p>مجموعة ضخمة من الأيقونات والعناصر الجاهزة لتصميم الواجهات.</p>
+        <div class="price"><span>السعر</span><span class="amount">9$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="software" data-price="95">
+        <span class="card-category-tag">برامج</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">💠</div>
+        <h3>اشتراك أدوبي كامل (All Apps)</h3>
+        <p>وصول لكافة برامج أدوبي الاحترافية باشتراك واحد لمدة سنة.</p>
+        <div class="price"><span>السعر</span><span class="amount">95$</span></div>
+      </div>
+        </div>
+        <div class="no-results" id="noResults">لا توجد منتجات ضمن الفلاتر المحددة، جرب تغيير النطاق السعري أو التصنيف.</div>
+      </div>
+      <aside class="catalog-sidebar">
+        <div class="sidebar-block">
+          <h4 class="sidebar-title">التصنيف</h4>
+      <div class="filter-categories">
+        <button class="filter-pill active" data-category="all">الكل</button>
+        <button class="filter-pill" data-category="software">برامج</button>
+        <button class="filter-pill" data-category="security">حماية وخصوصية</button>
+        <button class="filter-pill" data-category="automation">أتمتة</button>
+        <button class="filter-pill" data-category="design">تصميم</button>
+      </div>
+        </div>
+        <div class="sidebar-block">
+      <div class="price-filter">
+        <div class="price-filter-head">
+          <span>نطاق السعر</span>
+          <span class="price-values"><span id="priceMinLabel">5$</span> - <span id="priceMaxLabel">100$</span></span>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-track"></div>
+          <div class="price-range-fill" id="priceRangeFill"></div>
+          <input type="range" id="priceMin" min="5" max="100" value="5" step="1">
+          <input type="range" id="priceMax" min="5" max="100" value="100" step="1">
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-brand">VENOUS_STORE</div>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- SUPPORT FAB -->
+<button class="support-fab" onclick="document.getElementById('supportModal').classList.add('open')">
+  <span class="ring"></span>
+  🎧
+</button>
+<div class="support-label">الدعم الفني</div>
+
+<!-- DISCORD FAB -->
+<a href="https://discord.gg/your-invite-code" target="_blank" class="discord-fab" aria-label="انضم لسيرفر الديسكورد">
+  <span class="ring ring-discord"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.09-.32 13.68.099 18.21a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.077.077 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.727-3.549-13.815a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+</a>
+<div class="discord-fab-label">انضم لسيرفرنا</div>
+
+<!-- SUPPORT MODAL -->
+<div class="modal-overlay" id="supportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('supportModal').classList.remove('open')">✕</button>
+    <h3>الدعم الفني</h3>
+    <p>اختر الطريقة الأنسب للتواصل معنا، فريقنا جاهز لمساعدتك في أي وقت.</p>
+
+    <a href="https://discord.gg/your-invite-code" target="_blank" class="support-option">
+      <span class="icon">💬</span>
+      <span class="info"><strong>سيرفر الديسكورد</strong><span>دعم مباشر وسريع</span></span>
+    </a>
+
+    <a href="mailto:support@venousstore.com" class="support-option">
+      <span class="icon">✉️</span>
+      <span class="info"><strong>البريد الإلكتروني</strong><span>support@venousstore.com</span></span>
+    </a>
+  </div>
+</div>
+
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('cartModal').classList.remove('open')">✕</button>
+    <h3>سلة المشتريات</h3>
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>سلتك فارغة حالياً.<br>تصفح المتجر وأضف المنتجات التي تعجبك.</p>
+      <a href="games.html" class="btn-primary" style="text-decoration:none;">تصفح المنتجات</a>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('authModal').classList.remove('open')">✕</button>
+
+    <div id="authTabs" class="auth-tabs">
+      <button class="auth-tab active" data-view="loginView">تسجيل الدخول</button>
+      <button class="auth-tab" data-view="signupView">إنشاء حساب</button>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div class="auth-view active" id="loginView">
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="auth-submit">تسجيل الدخول</button>
+      <div class="auth-links">
+        <button data-view="forgotView">نسيت كلمة المرور؟</button>
+        <button data-view="signupView">ليس لديك حساب؟ أنشئ واحداً</button>
+      </div>
+    </div>
+
+    <!-- SIGNUP VIEW -->
+    <div class="auth-view" id="signupView">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="اسمك">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="auth-submit">إنشاء حساب</button>
+      <div class="auth-links">
+        <span></span>
+        <button data-view="loginView">لديك حساب؟ سجّل الدخول</button>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD VIEW -->
+    <div class="auth-view" id="forgotView">
+      <button class="auth-back" data-view="loginView">→ رجوع لتسجيل الدخول</button>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <button class="auth-submit">إرسال رابط الاستعادة</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('searchModal').classList.remove('open')">✕</button>
+    <h3>ابحث بالمتجر</h3>
+    <p>اكتب اسم المنتج أو القسم اللي تدور عليه.</p>
+    <div class="form-group" style="margin-bottom:14px;">
+      <input type="text" id="searchInput" placeholder="مثال: بوت ديسكورد، شحن ببجي، فوتوشوب...">
+    </div>
+    <button class="auth-submit" id="searchSubmit">بحث</button>
+    <div class="search-suggestions">
+      <span>اقتراحات سريعة:</span>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="programming.html">البرمجة</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

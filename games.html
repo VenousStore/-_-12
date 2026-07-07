@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسم الألعاب — Venous_Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="veinCanvas"></canvas>
+<div class="noise-overlay"></div>
+<div class="bg-orbs">
+  <span class="bg-orb orb1"></span>
+  <span class="bg-orb orb2"></span>
+  <span class="bg-orb orb3"></span>
+  <span class="bg-orb orb4"></span>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar-wrap">
+  <nav class="navbar">
+    <div class="brand">
+      <img src="logo.gif" alt="Venous_Store" class="brand-logo"
+           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27><rect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%230ea5e9%27/><text x=%2750%25%27 y=%2757%25%27 font-size=%2718%27 fill=%27white%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27bold%27>V</text></svg>'">
+      Venous<span class="accent">_Store</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="games.html" style="color:var(--vein-glow)">الألعاب</a></li>
+      <li><a href="tool.html">الأدوات</a></li>
+      <li><a href="programming.html">البرمجة</a></li>
+      <li><a href="index.html#discord">الدعم</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="searchBtn" aria-label="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" id="loginBtn" aria-label="تسجيل الدخول">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+    </div>
+    <button class="nav-toggle" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">☰</button>
+  </nav>
+</div>
+
+<div class="mobile-menu">
+  <a href="index.html">الرئيسية</a>
+  <a href="games.html">الألعاب</a>
+  <a href="tool.html">الأدوات</a>
+  <a href="programming.html">البرمجة</a>
+  <a href="index.html#discord">الدعم</a>
+</div>
+
+<main>
+  <section class="page-hero">
+    <span class="tag">Section 01 — Games</span>
+    <h1>قسم <span class="accent">الألعاب</span></h1>
+    <p>حسابات، شحن، رفع رتب، وعناصر نادرة لأشهر الألعاب العالمية — فلتر حسب التصنيف والسعر ولقَ اللي يناسبك.</p>
+  </section>
+
+  <div class="catalog-wrap">
+    <div class="catalog-layout">
+      <div class="catalog-main">
+        <div class="results-count" id="resultsCount">عدد النتائج: <span>0</span></div>
+        <div class="grid catalog-grid" data-filter-grid>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="accounts" data-price="45">
+        <span class="card-category-tag">حسابات</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <span class="badge">الأكثر طلباً</span>
+        <div class="card-icon">🎯</div>
+        <h3>حساب فالورانت مرتب عالي</h3>
+        <p>حساب جاهز برتب عالية وأسلحة نادرة، مع تغيير بيانات كامل بعد الشراء.</p>
+        <div class="price"><span>السعر</span><span class="amount">45$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="topup" data-price="35">
+        <span class="card-category-tag">شحن</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">💎</div>
+        <h3>شحن ببجي موبايل 8100 شدة</h3>
+        <p>شحن مباشر وفوري لجميع حسابات ببجي موبايل عبر ID اللاعب.</p>
+        <div class="price"><span>السعر</span><span class="amount">35$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="boost" data-price="25">
+        <span class="card-category-tag">رفع رتب</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🏆</div>
+        <h3>رفع رتب ليج أوف ليجندز</h3>
+        <p>رفع من رتبتك الحالية إلى الرتبة المطلوبة بيد لاعبين محترفين.</p>
+        <div class="price"><span>السعر</span><span class="amount">25$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="rare" data-price="60">
+        <span class="card-category-tag">عناصر نادرة</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">👾</div>
+        <h3>حساب فورتنايت + سكنات نادرة</h3>
+        <p>حساب يحتوي على مجموعة سكنات موسمية نادرة غير متوفرة بالمتجر حالياً.</p>
+        <div class="price"><span>السعر</span><span class="amount">60$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="topup" data-price="10">
+        <span class="card-category-tag">شحن</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🔥</div>
+        <h3>شحن فري فاير جواهر</h3>
+        <p>شحن جواهر فري فاير بجميع الفئات مع تسليم فوري لأي سيرفر.</p>
+        <div class="price"><span>السعر</span><span class="amount">10$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="tournament" data-price="15">
+        <span class="card-category-tag">بطولات</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🥇</div>
+        <h3>تذكرة بطولة مجتمعية</h3>
+        <p>اشتراك بأقرب بطولة داخل مجتمعنا مع جوائز نقدية للفائزين.</p>
+        <div class="price"><span>السعر</span><span class="amount">15$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="accounts" data-price="20">
+        <span class="card-category-tag">حسابات</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🧱</div>
+        <h3>حساب ماينكرافت كامل</h3>
+        <p>حساب أصلي مفعل بالكامل مع صلاحية تغيير اسم المستخدم.</p>
+        <div class="price"><span>السعر</span><span class="amount">20$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#1d4ed8" data-category="boost" data-price="30">
+        <span class="card-category-tag">رفع رتب</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">⚔️</div>
+        <h3>رفع رتب كول أوف ديوتي</h3>
+        <p>خدمة رفع رتب احترافية مع الحفاظ التام على أمان الحساب.</p>
+        <div class="price"><span>السعر</span><span class="amount">30$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#3b82f6" data-category="accounts" data-price="90">
+        <span class="card-category-tag">حسابات</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">🎮</div>
+        <h3>حساب ستيم بمكتبة ألعاب ضخمة</h3>
+        <p>حساب ستيم يحتوي على أكثر من 40 لعبة أصلية ومفعلة بالكامل.</p>
+        <div class="price"><span>السعر</span><span class="amount">90$</span></div>
+      </div>
+      <div class="card" style="--card-glow:#0ea5e9" data-category="rare" data-price="75">
+        <span class="card-category-tag">عناصر نادرة</span>
+        <div class="card-image"><span class="ph-icon">🖼️</span><span>صورة المنتج</span></div>
+        <div class="card-icon">✨</div>
+        <h3>سكن أسطوري نادر داخل اللعبة</h3>
+        <p>عنصر نادر جداً من إصدار محدود لم يعد متوفراً بالمتجر الرسمي.</p>
+        <div class="price"><span>السعر</span><span class="amount">75$</span></div>
+      </div>
+        </div>
+        <div class="no-results" id="noResults">لا توجد منتجات ضمن الفلاتر المحددة، جرب تغيير النطاق السعري أو التصنيف.</div>
+      </div>
+      <aside class="catalog-sidebar">
+        <div class="sidebar-block">
+          <h4 class="sidebar-title">التصنيف</h4>
+      <div class="filter-categories">
+        <button class="filter-pill active" data-category="all">الكل</button>
+        <button class="filter-pill" data-category="accounts">حسابات</button>
+        <button class="filter-pill" data-category="topup">شحن</button>
+        <button class="filter-pill" data-category="boost">رفع رتب</button>
+        <button class="filter-pill" data-category="rare">عناصر نادرة</button>
+        <button class="filter-pill" data-category="tournament">بطولات</button>
+      </div>
+        </div>
+        <div class="sidebar-block">
+      <div class="price-filter">
+        <div class="price-filter-head">
+          <span>نطاق السعر</span>
+          <span class="price-values"><span id="priceMinLabel">5$</span> - <span id="priceMaxLabel">100$</span></span>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-track"></div>
+          <div class="price-range-fill" id="priceRangeFill"></div>
+          <input type="range" id="priceMin" min="5" max="100" value="5" step="1">
+          <input type="range" id="priceMax" min="5" max="100" value="100" step="1">
+        </div>
+      </div>
+    </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-brand">VENOUS_STORE</div>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- SUPPORT FAB -->
+<button class="support-fab" onclick="document.getElementById('supportModal').classList.add('open')">
+  <span class="ring"></span>
+  🎧
+</button>
+<div class="support-label">الدعم الفني</div>
+
+<!-- DISCORD FAB -->
+<a href="https://discord.gg/your-invite-code" target="_blank" class="discord-fab" aria-label="انضم لسيرفر الديسكورد">
+  <span class="ring ring-discord"></span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.09-.32 13.68.099 18.21a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.698.772 1.362 1.225 1.993a.077.077 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.727-3.549-13.815a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+</a>
+<div class="discord-fab-label">انضم لسيرفرنا</div>
+
+<!-- SUPPORT MODAL -->
+<div class="modal-overlay" id="supportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('supportModal').classList.remove('open')">✕</button>
+    <h3>الدعم الفني</h3>
+    <p>اختر الطريقة الأنسب للتواصل معنا، فريقنا جاهز لمساعدتك في أي وقت.</p>
+
+    <a href="https://discord.gg/your-invite-code" target="_blank" class="support-option">
+      <span class="icon">💬</span>
+      <span class="info"><strong>سيرفر الديسكورد</strong><span>دعم مباشر وسريع</span></span>
+    </a>
+
+    <a href="mailto:support@venousstore.com" class="support-option">
+      <span class="icon">✉️</span>
+      <span class="info"><strong>البريد الإلكتروني</strong><span>support@venousstore.com</span></span>
+    </a>
+  </div>
+</div>
+
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('cartModal').classList.remove('open')">✕</button>
+    <h3>سلة المشتريات</h3>
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>سلتك فارغة حالياً.<br>تصفح المتجر وأضف المنتجات التي تعجبك.</p>
+      <a href="games.html" class="btn-primary" style="text-decoration:none;">تصفح المنتجات</a>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('authModal').classList.remove('open')">✕</button>
+
+    <div id="authTabs" class="auth-tabs">
+      <button class="auth-tab active" data-view="loginView">تسجيل الدخول</button>
+      <button class="auth-tab" data-view="signupView">إنشاء حساب</button>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div class="auth-view active" id="loginView">
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="auth-submit">تسجيل الدخول</button>
+      <div class="auth-links">
+        <button data-view="forgotView">نسيت كلمة المرور؟</button>
+        <button data-view="signupView">ليس لديك حساب؟ أنشئ واحداً</button>
+      </div>
+    </div>
+
+    <!-- SIGNUP VIEW -->
+    <div class="auth-view" id="signupView">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="اسمك">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label>تأكيد كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="auth-submit">إنشاء حساب</button>
+      <div class="auth-links">
+        <span></span>
+        <button data-view="loginView">لديك حساب؟ سجّل الدخول</button>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD VIEW -->
+    <div class="auth-view" id="forgotView">
+      <button class="auth-back" data-view="loginView">→ رجوع لتسجيل الدخول</button>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <button class="auth-submit">إرسال رابط الاستعادة</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('searchModal').classList.remove('open')">✕</button>
+    <h3>ابحث بالمتجر</h3>
+    <p>اكتب اسم المنتج أو القسم اللي تدور عليه.</p>
+    <div class="form-group" style="margin-bottom:14px;">
+      <input type="text" id="searchInput" placeholder="مثال: بوت ديسكورد، شحن ببجي، فوتوشوب...">
+    </div>
+    <button class="auth-submit" id="searchSubmit">بحث</button>
+    <div class="search-suggestions">
+      <span>اقتراحات سريعة:</span>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="programming.html">البرمجة</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
